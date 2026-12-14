@@ -1,5 +1,26 @@
 # STM32H743 YOLOX-Nano INT8 Camera Demo
 
+## Overview (English)
+
+This repository is an end-to-end object detection demo running on an **STM32H743VIT6** board with an **OV2640 camera** and an **ST7796 320x480 LCD**.
+
+The firmware captures 160x120 RGB565 frames through DCMI DMA, converts them into a 160x160 INT8 CHW tensor, runs a COCO-pretrained **YOLOX-Nano** model compiled with **X-CUBE-AI 8.1.0**, decodes the multi-scale YOLOX outputs, applies NMS, and draws bounding boxes with class labels on the LCD.
+
+The INT8 ONNX model is quantized externally with **ONNX Runtime 1.15.1 QDQ** and deployed as generated X-CUBE-AI C code. On the STM32H743 at 400 MHz, one inference takes approximately **1.87 seconds**, so the demo runs the detector every 20 camera frames while keeping the camera preview live between inferences.
+
+> The bundled model is the COCO 80-class YOLOX-Nano checkpoint. It is intended to validate the complete deployment pipeline, not as a production face or custom-object detector.
+
+**Highlights**
+
+- OV2640 DCMI DMA double-buffer capture at 160x120 RGB565
+- ST7796 LCD live preview at approximately 26 FPS
+- YOLOX-Nano INT8 inference with 81M MACC
+- Three-scale YOLOX decode: 20x20, 10x10 and 5x5 grids
+- NMS and on-LCD bounding boxes with class/confidence labels
+- UART debug output for inference time and detections
+- Compact 5x7 bitmap font rendered directly by the LCD driver
+
+---
 基于 **STM32H743VIT6** 小系统板的 **OV2640 摄像头 + ST7796 LCD + YOLOX-Nano INT8** 目标检测示例。
 
 该项目用于验证一条完整的嵌入式 AI 部署链路：
