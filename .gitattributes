@@ -1,0 +1,6 @@
+* text=auto
+*.lib binary
+*.uvprojx text eol=crlf
+*.s text eol=lf
+*.c text eol=lf
+*.h text eol=lf

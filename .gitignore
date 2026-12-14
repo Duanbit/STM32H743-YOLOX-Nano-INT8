@@ -1,0 +1,35 @@
+# Keil build outputs
+/Output/
+/Objects/
+/Listings/
+*.o
+*.d
+*.crf
+*.axf
+*.hex
+*.bin
+*.map
+*.sct
+*.lnp
+*.dep
+*.htm
+*.lst
+*.iex
+
+# Keil user/IDE-generated files
+*.uvguix.*
+*.uvguix
+*.uvoptx
+*.bak
+*.bak_*
+/Projects/MDK-ARM/DebugConfig/
+/Projects/MDK-ARM/RTE/
+
+# Local logs / OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
