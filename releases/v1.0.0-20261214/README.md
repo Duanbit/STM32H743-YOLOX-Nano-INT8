@@ -1,5 +1,14 @@
 ﻿# STM32H743 YOLOX-Nano INT8 固件 v1.0.0-20261214
 
+## 下载
+
+> 固件二进制作为 GitHub Release 附件发布，不存放在 Git 仓库。
+
+- [GitHub Release](https://github.com/Duanbit/STM32H743-YOLOX-Nano-INT8/releases/tag/v1.0.0-20261214)
+- [HEX 固件](https://github.com/Duanbit/STM32H743-YOLOX-Nano-INT8/releases/download/v1.0.0-20261214/STM32H743_YOLOX_Nano_INT8.hex)
+- [AXF 固件](https://github.com/Duanbit/STM32H743-YOLOX-Nano-INT8/releases/download/v1.0.0-20261214/STM32H743_YOLOX_Nano_INT8.axf)
+- [SHA256SUMS.txt](https://github.com/Duanbit/STM32H743-YOLOX-Nano-INT8/releases/download/v1.0.0-20261214/SHA256SUMS.txt)
+
 ## 版本信息
 
 | 项目 | 内容 |

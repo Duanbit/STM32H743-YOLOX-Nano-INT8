@@ -24,7 +24,8 @@ OV2640 DCMI DMA
 
 ## 固件发布
 
-- [v1.0.0-20261214](releases/v1.0.0-20261214/README.md)：当前可烧录 HEX/AXF，含版本参数和 SHA256。
+- [v1.0.0-20261214](releases/v1.0.0-20261214/README.md)
+- [GitHub Releases](https://github.com/Duanbit/STM32H743-YOLOX-Nano-INT8/releases)：当前可烧录 HEX/AXF，含版本参数和 SHA256。
 
 ## 目录导航
 

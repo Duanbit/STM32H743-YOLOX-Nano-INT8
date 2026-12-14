@@ -17,7 +17,8 @@ The INT8 ONNX model is quantized externally with **ONNX Runtime 1.15.1 QDQ** and
 
 ## Firmware Releases
 
-- [v1.0.0-20261214](releases/v1.0.0-20261214/README.md): flashable HEX/AXF with version metadata and SHA256.
+- [v1.0.0-20261214](releases/v1.0.0-20261214/README.md)
+- [GitHub Releases](https://github.com/Duanbit/STM32H743-YOLOX-Nano-INT8/releases): flashable HEX/AXF with version metadata and SHA256.
 
 ## Directory Guide
 
