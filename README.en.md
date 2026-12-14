@@ -10,6 +10,11 @@ The INT8 ONNX model is quantized externally with **ONNX Runtime 1.15.1 QDQ** and
 
 > The bundled model is the COCO 80-class YOLOX-Nano checkpoint. It is intended to validate the complete deployment pipeline, not as a production face or custom-object detector.
 
+## Blog and Learning Material
+
+- [Detailed project blog (Markdown)](docs/blog_stm32h743_yolox_nano.md)
+- [Detailed project blog (PDF)](docs/blog_stm32h743_yolox_nano.pdf)
+
 ## Features
 
 - OV2640 160x120 RGB565 capture with DCMI DMA double buffering
@@ -246,6 +251,7 @@ Camera_LCD_Display/
 ├─ README.md            Chinese README (default)
 ├─ README.en.md         English README
 ├─ THIRD_PARTY_NOTICES.md
+├─ docs/               Detailed blog Markdown, PDF and learning notes
 └─ keilkill.bat
 ```
 

@@ -17,6 +17,11 @@ OV2640 DCMI DMA
 
 > 当前模型是 COCO 80 类预训练 YOLOX-Nano，主要用于打通部署流程，不是专门的人脸模型。
 
+## 博客与学习资料
+
+- [详细项目博客（Markdown）](docs/blog_stm32h743_yolox_nano.md)
+- [详细项目博客（PDF 学习版）](docs/blog_stm32h743_yolox_nano.pdf)
+
 ## 功能
 
 - OV2640 160x120 RGB565 采集，DCMI DMA 双缓冲
@@ -253,6 +258,7 @@ Camera_LCD_Display/
 ├─ README.md            中文 README（默认）
 ├─ README.en.md         英文 README
 ├─ THIRD_PARTY_NOTICES.md
+├─ docs/               详细博客 Markdown、PDF 和学习资料
 └─ keilkill.bat
 ```
 
