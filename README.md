@@ -26,6 +26,14 @@ OV2640 DCMI DMA
 
 - [v1.0.0-20261214](releases/v1.0.0-20261214/README.md)：当前可烧录 HEX/AXF，含版本参数和 SHA256。
 
+## 目录导航
+
+- [docs](docs/README.md)：博客、PDF、调试资料和媒体
+- [model](model/README.md)：CubeMX 配置和 X-CUBE-AI 报告
+- [User](User/README.md)：应用层代码说明
+- [Projects](Projects/README.md)：Keil 工程和构建说明
+- [releases](releases/README.md)：按版本归档的 HEX/AXF 固件
+
 ## 功能
 
 - OV2640 160x120 RGB565 采集，DCMI DMA 双缓冲

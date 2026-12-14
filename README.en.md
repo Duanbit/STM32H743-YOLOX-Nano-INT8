@@ -19,6 +19,14 @@ The INT8 ONNX model is quantized externally with **ONNX Runtime 1.15.1 QDQ** and
 
 - [v1.0.0-20261214](releases/v1.0.0-20261214/README.md): flashable HEX/AXF with version metadata and SHA256.
 
+## Directory Guide
+
+- [docs](docs/README.md): Blog, PDF, research notes and media
+- [model](model/README.md): CubeMX configuration and X-CUBE-AI reports
+- [User](User/README.md): Application-layer source files
+- [Projects](Projects/README.md): Keil project and build instructions
+- [releases](releases/README.md): Versioned HEX/AXF firmware
+
 ## Features
 
 - OV2640 160x120 RGB565 capture with DCMI DMA double buffering
