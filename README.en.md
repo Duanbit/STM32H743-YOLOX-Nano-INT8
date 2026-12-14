@@ -15,6 +15,10 @@ The INT8 ONNX model is quantized externally with **ONNX Runtime 1.15.1 QDQ** and
 - [Detailed project blog (Markdown)](docs/blog_stm32h743_yolox_nano.md)
 - [Detailed project blog (PDF)](docs/blog_stm32h743_yolox_nano.pdf)
 
+## Firmware Releases
+
+- [v1.0.0-20261214](releases/v1.0.0-20261214/README.md): flashable HEX/AXF with version metadata and SHA256.
+
 ## Features
 
 - OV2640 160x120 RGB565 capture with DCMI DMA double buffering
@@ -229,7 +233,7 @@ The STM32H743 has no NPU; 81M MACC with INT8 is expected to be slow in this conf
 ## Directory Structure
 
 ```text
-Camera_LCD_Display/
+STM32H743_YOLOX_Nano_INT8/
 ├─ Drivers/
 │  ├─ BSP/              Board drivers: OV2640, DCMI, LCD, LED, MPU, etc.
 │  ├─ CMSIS/            STM32H7 CMSIS device files
@@ -251,7 +255,11 @@ Camera_LCD_Display/
 ├─ README.md            Chinese README (default)
 ├─ README.en.md         English README
 ├─ THIRD_PARTY_NOTICES.md
-├─ docs/               Detailed blog Markdown, PDF and learning notes
+├─ docs/               Blog, PDF, research notes and media
+│  ├─ research/
+│  └─ media/
+├─ model/              YOLOX_AI .ioc and X-CUBE-AI reports
+├─ releases/           Versioned HEX/AXF releases
 └─ keilkill.bat
 ```
 

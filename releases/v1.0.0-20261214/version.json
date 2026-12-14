@@ -1,0 +1,19 @@
+﻿{
+  "version": "v1.0.0-20261214",
+  "board": "STM32H743VIT6 V1.1",
+  "build_date": "2026-12-14T16:40:20+08:00",
+  "git_commit_baseline": "f56cfb3",
+  "git_commit_current_head": "dbefe29",
+  "flash_base": "0x08000000",
+  "uart_baudrate": 115200,
+  "model": "YOLOX-Nano COCO 80-class INT8 160x160 CHW",
+  "input_scale": 1.0,
+  "input_zero_point": -128,
+  "output_scale": 0.0222921167,
+  "output_zero_point": -22,
+  "macc": 81082476,
+  "weights_bytes": 928316,
+  "activations_bytes": 204800,
+  "sha256_hex": "9F1362467F13E283883004588DB717724F0419ACD224C148D9F38F0959C011B6",
+  "sha256_axf": "D8125552F5E7FC413F40604BFAEC9BD68FB7D9394B6F0BBDEB1C7F7E42F1B33E"
+}

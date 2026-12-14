@@ -33,3 +33,6 @@ Thumbs.db
 # Editor/IDE
 .vscode/
 .idea/
+# Firmware release binaries are intentionally tracked
+!/releases/**/*.hex
+!/releases/**/*.axf

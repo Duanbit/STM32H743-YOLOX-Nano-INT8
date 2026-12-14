@@ -22,6 +22,10 @@ OV2640 DCMI DMA
 - [详细项目博客（Markdown）](docs/blog_stm32h743_yolox_nano.md)
 - [详细项目博客（PDF 学习版）](docs/blog_stm32h743_yolox_nano.pdf)
 
+## 固件发布
+
+- [v1.0.0-20261214](releases/v1.0.0-20261214/README.md)：当前可烧录 HEX/AXF，含版本参数和 SHA256。
+
 ## 功能
 
 - OV2640 160x120 RGB565 采集，DCMI DMA 双缓冲
@@ -236,7 +240,7 @@ STM32H743 没有 NPU，81M MACC 的 INT8 模型在当前配置下属正常速度
 ## 目录结构
 
 ```text
-Camera_LCD_Display/
+STM32H743_YOLOX_Nano_INT8/
 ├─ Drivers/
 │  ├─ BSP/              OV2640、DCMI、LCD、LED、MPU 等板级驱动
 │  ├─ CMSIS/            STM32H7 CMSIS 设备文件
@@ -258,7 +262,11 @@ Camera_LCD_Display/
 ├─ README.md            中文 README（默认）
 ├─ README.en.md         英文 README
 ├─ THIRD_PARTY_NOTICES.md
-├─ docs/               详细博客 Markdown、PDF 和学习资料
+├─ docs/               博客、PDF、调试笔记和媒体资料
+│  ├─ research/
+│  └─ media/
+├─ model/              YOLOX_AI .ioc 与 X-CUBE-AI 分析报告
+├─ releases/           按版本归档 HEX/AXF
 └─ keilkill.bat
 ```
 
