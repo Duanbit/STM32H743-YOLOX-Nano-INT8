@@ -39,6 +39,87 @@ OV2640 DCMI DMA
 
 摄像头/按键/LCD 引脚沿用板载接口定义，详见 `Drivers/BSP` 和 `User/main.c`。
 
+## 接线说明
+
+> 下面是本工程实际使用的 **MCU GPIO 映射**。如果使用板载 FPC 接口，直接把 OV2640 和 LCD 排线插到对应插座即可；如果用杜邦线转接，请按下表连接。
+
+### 整体连接
+
+| 模块/接口 | 连接到 |
+|---|---|
+| OV2640 摄像头 | 板载 `CAMERA` FPC 接口 |
+| ST7796 LCD | 板载 `LCD` FPC 接口 |
+| USB 串口 | 板载 CH340 USB 接口，波特率 115200 |
+| 下载/调试 | 板载 SWD 接口（ST-Link） |
+| 电源 | USB 5V 或板载 5V 输入，逻辑电平 3.3V |
+
+### OV2640 摄像头
+
+| OV2640 信号 | MCU 引脚 | 说明 |
+|---|---|---|
+| OV_D0 | PC6 | DCMI_D0 |
+| OV_D1 | PC7 | DCMI_D1 |
+| OV_D2 | PE0 | DCMI_D2 |
+| OV_D3 | PE1 | DCMI_D3 |
+| OV_D4 | PE4 | DCMI_D4 |
+| OV_D5 | PB6 | DCMI_D5 |
+| OV_D6 | PE5 | DCMI_D6 |
+| OV_D7 | PE6 | DCMI_D7 |
+| OV_PCLK | PA6 | DCMI_PIXCLK |
+| OV_HREF | PA4 | DCMI_HSYNC |
+| OV_VSYNC | PB7 | DCMI_VSYNC |
+| OV_XCLK | PC13 | 摄像头主时钟输出 |
+| OV_SCL | PB8 | SCCB 时钟 |
+| OV_SDA | PB9 | SCCB 数据 |
+| OV_RESET | PD6 | 摄像头复位 |
+| OV_PWDN | PD3 | 摄像头掉电控制 |
+| 3V3 | 3.3V | 摄像头模块供电 |
+| GND | GND | 共地 |
+
+### ST7796 LCD（16-bit 8080 并口，GPIO bit-bang）
+
+控制信号：
+
+| LCD 信号 | MCU 引脚 | 说明 |
+|---|---|---|
+| LCD_CS | PD7 | 片选 |
+| LCD_WR | PD5 | 写使能 |
+| LCD_RD | PD4 | 读使能（本工程只写，通常保持高电平） |
+| LCD_RS / DC | PE3 | 命令/数据选择 |
+| LCD_RST | PA8 | 复位 |
+| LCD_BL | PB1 | 背光控制 |
+| 3V3 | 3.3V | LCD 模块供电 |
+| GND | GND | 共地 |
+
+16 位数据总线：
+
+| LCD 数据 | MCU 引脚 | | LCD 数据 | MCU 引脚 |
+|---|---|---|---|---|
+| D0 | PD14 | | D8 | PE11 |
+| D1 | PD15 | | D9 | PE12 |
+| D2 | PD0 | | D10 | PE13 |
+| D3 | PD1 | | D11 | PE14 |
+| D4 | PE7 | | D12 | PE15 |
+| D5 | PE8 | | D13 | PD8 |
+| D6 | PE9 | | D14 | PD9 |
+| D7 | PE10 | | D15 | PD10 |
+
+> 本项目**没有使用 FMC**，LCD 数据总线由 GPIO 直接驱动；因此不要把 LCD 接到 FMC 地址映射方式下使用。
+
+### 串口、调试和板载外设
+
+| 功能 | MCU 引脚 | 说明 |
+|---|---|---|
+| USART1_TX | PA9 | CH340 / USB 串口 |
+| USART1_RX | PA10 | CH340 / USB 串口 |
+| SWDIO | PA13 | ST-Link 调试 |
+| SWCLK | PA14 | ST-Link 调试 |
+| LED0 | PA2 | 运行指示 |
+| LED1 | PA3 | 备用指示 |
+| KEY0 | PA1 | 板载按键 |
+| WK_UP | PA0 | 板载按键 |
+
+> 如果修改 `Drivers/BSP` 或 `User/main.c` 中的引脚定义，需要同步检查是否与 DCMI、LCD 数据总线和串口冲突。
 ## 软件环境
 
 | 组件 | 版本 |

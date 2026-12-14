@@ -32,6 +32,87 @@ The INT8 ONNX model is quantized externally with **ONNX Runtime 1.15.1 QDQ** and
 
 The camera, key and LCD pins follow the board definitions; see `Drivers/BSP` and `User/main.c`.
 
+## Wiring / Pin Assignment
+
+> The tables below list the actual **MCU GPIO mapping** used by this project. With the board's onboard FPC connectors, simply plug the OV2640 and LCD cables into the marked connectors. If you use breakout wires instead, follow these tables.
+
+### Connection Overview
+
+| Module / Interface | Connect to |
+|---|---|
+| OV2640 camera | Onboard `CAMERA` FPC connector |
+| ST7796 LCD | Onboard `LCD` FPC connector |
+| USB serial | Onboard CH340 USB connector, 115200 baud |
+| Flash/debug | Onboard SWD header (ST-Link) |
+| Power | USB 5 V or onboard 5 V input; 3.3 V logic |
+
+### OV2640 Camera
+
+| OV2640 signal | MCU pin | Function |
+|---|---|---|
+| OV_D0 | PC6 | DCMI_D0 |
+| OV_D1 | PC7 | DCMI_D1 |
+| OV_D2 | PE0 | DCMI_D2 |
+| OV_D3 | PE1 | DCMI_D3 |
+| OV_D4 | PE4 | DCMI_D4 |
+| OV_D5 | PB6 | DCMI_D5 |
+| OV_D6 | PE5 | DCMI_D6 |
+| OV_D7 | PE6 | DCMI_D7 |
+| OV_PCLK | PA6 | DCMI_PIXCLK |
+| OV_HREF | PA4 | DCMI_HSYNC |
+| OV_VSYNC | PB7 | DCMI_VSYNC |
+| OV_XCLK | PC13 | Camera master clock output |
+| OV_SCL | PB8 | SCCB clock |
+| OV_SDA | PB9 | SCCB data |
+| OV_RESET | PD6 | Camera reset |
+| OV_PWDN | PD3 | Camera power-down |
+| 3V3 | 3.3 V | Camera module supply |
+| GND | GND | Common ground |
+
+### ST7796 LCD (16-bit 8080 parallel, GPIO bit-bang)
+
+Control signals:
+
+| LCD signal | MCU pin | Function |
+|---|---|---|
+| LCD_CS | PD7 | Chip select |
+| LCD_WR | PD5 | Write strobe |
+| LCD_RD | PD4 | Read strobe (write-only in this project; normally held high) |
+| LCD_RS / DC | PE3 | Command/data select |
+| LCD_RST | PA8 | Reset |
+| LCD_BL | PB1 | Backlight control |
+| 3V3 | 3.3 V | LCD module supply |
+| GND | GND | Common ground |
+
+16-bit data bus:
+
+| LCD data | MCU pin | | LCD data | MCU pin |
+|---|---|---|---|---|
+| D0 | PD14 | | D8 | PE11 |
+| D1 | PD15 | | D9 | PE12 |
+| D2 | PD0 | | D10 | PE13 |
+| D3 | PD1 | | D11 | PE14 |
+| D4 | PE7 | | D12 | PE15 |
+| D5 | PE8 | | D13 | PD8 |
+| D6 | PE9 | | D14 | PD9 |
+| D7 | PE10 | | D15 | PD10 |
+
+> This project **does not use FMC**. The LCD data bus is driven directly by GPIO, so do not use the LCD through an FMC address-mapped interface.
+
+### UART, Debug and Onboard Peripherals
+
+| Function | MCU pin | Notes |
+|---|---|---|
+| USART1_TX | PA9 | CH340 / USB serial |
+| USART1_RX | PA10 | CH340 / USB serial |
+| SWDIO | PA13 | ST-Link debug |
+| SWCLK | PA14 | ST-Link debug |
+| LED0 | PA2 | Run indicator |
+| LED1 | PA3 | Auxiliary indicator |
+| KEY0 | PA1 | Onboard key |
+| WK_UP | PA0 | Onboard key |
+
+> If you change pin definitions in `Drivers/BSP` or `User/main.c`, re-check for conflicts with DCMI, the LCD data bus and UART.
 ## Software Environment
 
 | Component | Version |
